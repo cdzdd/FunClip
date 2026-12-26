@@ -65,7 +65,7 @@ class TestAinestraLaunchIntegration(unittest.TestCase):
 
         self.assertIn("ainestra/deepseek-v4-pro", string_literals)
         self.assertIn("ainestra/gpt-5.6-sol", string_literals)
-        self.assertIn("ainestra/claude-fable-5", string_literals)
+        self.assertNotIn("ainestra/claude-fable-5", string_literals)
         self.assertIn("ainestra/kimi-k3", string_literals)
 
 

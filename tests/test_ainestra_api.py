@@ -75,10 +75,10 @@ class TestAinestraRouting(unittest.TestCase):
         client.chat.completions.create.return_value = _mock_completion()
 
         with patch("funclip.llm.openai_api.OpenAI", return_value=client):
-            openai_call("ain-key", "ainestra/claude-max/claude-fable-5", "text")
+            openai_call("ain-key", "ainestra/my-route/kimi-k3", "text")
 
         call_kwargs = client.chat.completions.create.call_args[1]
-        self.assertEqual(call_kwargs["model"], "claude-max/claude-fable-5")
+        self.assertEqual(call_kwargs["model"], "my-route/kimi-k3")
 
     def test_empty_ainestra_model_raises(self):
         with self.assertRaises(ValueError):

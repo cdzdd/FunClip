@@ -308,7 +308,6 @@ if __name__ == "__main__":
                                              "atlara/claude-haiku-5.5",
                                              "ainestra/deepseek-v4-pro",
                                              "ainestra/gpt-5.6-sol",
-                                             "ainestra/claude-fable-5",
                                              "ainestra/kimi-k3",
                                              "pegasus1.5"],
                                     value="deepseek-chat",

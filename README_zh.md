@@ -175,6 +175,8 @@ FunClip 也可以将 LLM 智能裁剪路由到 [OpenRouter](https://openrouter.a
 | `atlara/` | `https://api.atlara.ai/v1/chat/completions` | `ATLARA_API_KEY` | `ATLARA_API_BASE` |
 | `ainestra/` | `https://api.ainestracloud.com/v1/chat/completions` | `AINESTRA_API_KEY` | `AINESTRA_API_BASE` |
 
+使用 Ainestra 时，请选择 [OpenAI 协议分组](https://docs.ainestracloud.com/en/getting-started/protocols/#protocol-to-group-alignment)中的模型。下拉预设适用于单组密钥。使用[多组密钥](https://docs.ainestracloud.com/en/multi-group/overview/)时，在 **LLM Model Name** 中输入 `ainestra/<route_slug>/<model>`，将路由名和模型名换成账号中的实际值。FunClip 只移除 `ainestra/` 前缀。当前客户端无法调用要求 `/v1/messages` 的分组。
+
 MiniMax 可选择 `minimax/MiniMax-M3.1-Flash`、`minimax/MiniMax-M4`，也可用 `minimax/` 前缀输入已保存的模型 ID。密钥可通过 `MINIMAX_API_KEY` 设置。中国大陆账号可将 `MINIMAX_API_BASE` 设为 `https://api.minimaxi.com/v1`，默认使用 `https://api.minimax.io/v1`。可用模型以账号权限为准。
 
 ### B.通过命令行调用使用FunClip的相关功能
