@@ -86,3 +86,40 @@ def test_whole_word_timestamps_keep_mixed_caption_boundaries():
     sentences = [{"text": "北京 上海 OK", "timestamp": [[0, 100], [100, 200], [200, 300]]}]
     _, subs, _ = generate_srt_clip(sentences, 0.1, 0.3)
     assert subs == [((0.0, 0.2), "上海 OK")]
+
+
+def test_empty_speaker_segment_does_not_consume_a_cue_number():
+    sentences = [
+        {"text": "你。", "spk": 0, "timestamp": [[0, 100]]},
+        {"text": "。", "raw_text": "", "spk": 1, "timestamp": [[100, 220]]},
+        {"text": "Hi!", "spk": 2, "timestamp": [[220, 500]]},
+    ]
+    assert generate_srt(sentences) == (
+        "1\n00:00:00,000 --> 00:00:00,100\nspk0: 你\n\n"
+        "2\n00:00:00,220 --> 00:00:00,500\nspk2: Hi!\n\n"
+    )
+    srt, subs, next_index = generate_srt_clip(sentences, 0, 0.5, begin_index=3)
+    assert srt == (
+        "4\n00:00:00,000 --> 00:00:00,100\n你\n\n"
+        "5\n00:00:00,220 --> 00:00:00,500\nHi\n"
+    )
+    assert subs == [((0.0, 0.1), "你"), ((0.22, 0.5), "Hi")]
+    assert next_index == 6
+
+
+def test_only_blank_or_punctuation_cues_produce_no_subtitles():
+    sentences = [
+        {"text": "  ", "timestamp": [[0, 100]]},
+        {"text": ["。"], "timestamp": [[100, 200]]},
+        {"text": "？", "timestamp": [[200, 300]], "spk": 0},
+    ]
+    assert generate_srt(sentences) == ""
+    assert generate_srt_clip(sentences, 0, 0.3, begin_index=3) == ("", [], 4)
+
+
+def test_clipping_away_the_words_leaves_no_punctuation_only_overlay():
+    sentences = [
+        {"text": ["你", "，"], "timestamp": [[0, 100], [100, 200]]},
+        {"text": ["!", "OK"], "timestamp": [[200, 300], [300, 400]]},
+    ]
+    assert generate_srt_clip(sentences, 0.1, 0.3) == ("", [], 1)
