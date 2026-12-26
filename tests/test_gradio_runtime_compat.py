@@ -210,7 +210,7 @@ def test_gateway_presets_and_key_reset(monkeypatch):
     for model in (
         "api-route/gpt-6.1-sol", "opper/claude-sonnet-4-6",
         "runcrate/openai/gpt-oss-120b", "nodecode/nodecode-cyber-v1",
-        "atlara/qwen/qwen3.8-27b", "minimax/MiniMax-M4",
+        "atlara/qwen/qwen3.8-27b", "ainestra/deepseek-v4-pro", "minimax/MiniMax-M4",
     ):
         assert model in choices
         call.reset_mock()
