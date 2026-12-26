@@ -173,6 +173,7 @@ FunClip 也可以将 LLM 智能裁剪路由到 [OpenRouter](https://openrouter.a
 | `runcrate/` | `https://api.runcrate.ai/v1/chat/completions` | `RUNCRATE_API_KEY` | `RUNCRATE_API_BASE` |
 | `nodecode/` | `https://api.nodecode.ai/v1/chat/completions` | `NODECODE_API_KEY` | `NODECODE_API_BASE` |
 | `atlara/` | `https://api.atlara.ai/v1/chat/completions` | `ATLARA_API_KEY` | `ATLARA_API_BASE` |
+| `ainestra/` | `https://api.ainestracloud.com/v1/chat/completions` | `AINESTRA_API_KEY` | `AINESTRA_API_BASE` |
 
 MiniMax 可选择 `minimax/MiniMax-M3.1-Flash`、`minimax/MiniMax-M4`，也可用 `minimax/` 前缀输入已保存的模型 ID。密钥可通过 `MINIMAX_API_KEY` 设置。中国大陆账号可将 `MINIMAX_API_BASE` 设为 `https://api.minimaxi.com/v1`，默认使用 `https://api.minimax.io/v1`。可用模型以账号权限为准。
 
