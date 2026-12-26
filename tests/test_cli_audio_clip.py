@@ -129,6 +129,29 @@ def test_speaker_request_without_labels_never_exports_matching_text(recording, q
     assert not (state / "result.wav").exists() and not (state / "result.srt").exists()
 
 
+def test_wrong_speaker_prefix_does_not_export_another_speaker_or_text(recording):
+    source, state, _ = recording
+    (state / "sd_sentences").write_text(repr([
+        {"spk": 0, "timestamp": [[0, 1000]]}, {"spk": 1, "timestamp": [[1000, 2000]]},
+    ]), encoding="utf-8")
+    result = clip(source, state, "later", "--dest_spk", "spp0")
+    assert result.returncode != 0
+    assert "No matching speaker" in result.stderr and "Traceback" not in result.stderr
+    assert not (state / "result.wav").exists() and not (state / "result.srt").exists()
+
+
+def test_wrong_prefix_does_not_add_audio_to_a_valid_speaker_selection(recording):
+    source, state, samples = recording
+    (state / "sd_sentences").write_text(repr([
+        {"spk": 0, "timestamp": [[0, 1000]]}, {"spk": "S02", "timestamp": [[1000, 2000]]},
+    ]), encoding="utf-8")
+    result = clip(source, state, None, "--dest_spk", "spp0#spkS02")
+    assert result.returncode == 0, result.stderr
+    exported, _ = sf.read(state / "result.wav", dtype="int16")
+    np.testing.assert_array_equal(exported, samples[16000:])
+    assert (state / "result.srt").read_text().strip().endswith("later")
+
+
 def test_speaker_labels_take_priority_over_matching_text(recording):
     source, state, samples = recording
     (state / "sd_sentences").write_text(repr([
