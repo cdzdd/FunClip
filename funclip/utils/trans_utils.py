@@ -138,11 +138,13 @@ def proc(raw_text, timestamp, dest_text, lang='zh'):
 
 
 def proc_spk(dest_spk, sd_sentences):
+    if dest_spk[:3].lower() != "spk":
+        return []
+    spkid = dest_spk[3:]
     ts = []
     for d in sd_sentences:
         d_start = d['timestamp'][0][0]
         d_end = d['timestamp'][-1][1]
-        spkid=dest_spk[3:]
         if str(d['spk']) == spkid and d_end > d_start:
             ts.append([d_start*16, d_end*16])
     return ts
