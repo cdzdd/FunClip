@@ -170,6 +170,9 @@ Select an example or type `prefix/model-id`. FunClip removes only the first pref
 | `runcrate/` | `https://api.runcrate.ai/v1/chat/completions` | `RUNCRATE_API_KEY` | `RUNCRATE_API_BASE` |
 | `nodecode/` | `https://api.nodecode.ai/v1/chat/completions` | `NODECODE_API_KEY` | `NODECODE_API_BASE` |
 | `atlara/` | `https://api.atlara.ai/v1/chat/completions` | `ATLARA_API_KEY` | `ATLARA_API_BASE` |
+| `ainestra/` | `https://api.ainestracloud.com/v1/chat/completions` | `AINESTRA_API_KEY` | `AINESTRA_API_BASE` |
+
+For Ainestra, select a model in an [OpenAI protocol group](https://docs.ainestracloud.com/en/getting-started/protocols/#protocol-to-group-alignment). The presets use single-group keys. For a [multi-group key](https://docs.ainestracloud.com/en/multi-group/overview/), type `ainestra/<route_slug>/<model>` in **LLM Model Name**, using the route from your account. FunClip removes only `ainestra/`. Groups that require `/v1/messages` are incompatible with this client.
 
 For MiniMax, the picker starts with `minimax/MiniMax-M3.1-Flash` and `minimax/MiniMax-M4`. You can type a saved model ID with the `minimax/` prefix. Use `MINIMAX_API_KEY` and set `MINIMAX_API_BASE` to `https://api.minimaxi.com/v1` for a mainland China account. The default base is `https://api.minimax.io/v1`. Model access depends on your account.
 
