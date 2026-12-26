@@ -7,7 +7,9 @@
 
 [**在线剪一段 9 秒的普通话视频**](https://huggingface.co/spaces/FunAudioLLM/FunClip)，无需安装或上传自己的素材。
 
-点击 **Load the 9-second sample** 加载样片，再点击 **Transcribe Speech** 转写。在 **2. Clip** 中勾选第一句“这并不是告别”和最后一句“也是新篇章的开始”，点击 **Generate Clip**。播放成片，画面应从 **01** 直接切到 **03**。也可以[下载样片](https://huggingface.co/spaces/FunAudioLLM/FunClip/resolve/main/chapters.mp4)在本地试剪。
+[原片 · 8.84 秒](./docs/chapters/chapters.mp4) · [成片 · 3.28 秒](./docs/chapters/first-last.mp4) · [字幕、本地试剪与样片来源](./docs/chapters/README.md)
+
+点击 **Load the 9-second sample**，再点击 **Transcribe Speech**。等带时间戳的文字出现后，在 **2. Clip** 中勾选第一句“这并不是告别”和最后一句“也是新篇章的开始”，点击 **Generate Clip**。画面应从 **01** 直接切到 **03**。排队时，可以直接打开上面的原片和成片对照。
 
 <p align="center"> <img src="docs/images/interface.jpg" width=444/></p>
 
