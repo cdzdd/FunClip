@@ -7,7 +7,9 @@
 
 [**Try a 9-second Mandarin video**](https://huggingface.co/spaces/FunAudioLLM/FunClip) · No installation or personal upload needed.
 
-Select **Load the 9-second sample** → **Transcribe Speech**. Open **2. Clip**, check the first and last lines, then select **Generate Clip**. The result should jump from card **01** to **03**. [Download the sample](https://huggingface.co/spaces/FunAudioLLM/FunClip/resolve/main/chapters.mp4) to try the same recording locally.
+[Original · 8.84 s](./docs/chapters/chapters.mp4) · [Finished clip · 3.28 s](./docs/chapters/first-last.mp4) · [Subtitles, local commands and credits](./docs/chapters/README.md)
+
+Select **Load the 9-second sample**, then **Transcribe Speech**. Wait for the timestamped transcript to appear. Open **2. Clip**, check the first and last lines, then select **Generate Clip**. The video should cut from **01** to **03**. If the demo is busy, compare the two videos above without waiting for a transcription.
 
 <p align="center"> <img src="docs/images/interface.jpg" width=444/></p>
 
