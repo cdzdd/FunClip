@@ -5,7 +5,7 @@
 import re
 from decimal import Decimal
 
-from .trans_utils import timestamp_fields
+from .trans_utils import PUNC_LIST, timestamp_fields
 
 
 def _milliseconds(seconds):
@@ -58,11 +58,15 @@ class Text2SRT():
                     res += " " + word
             return res.lstrip().rstrip("、。，")
     def srt(self, acc_ost=0.0, *, prefix=''):
+        # A timed segment can contain only punctuation, even with a speaker.
+        text = self.text()
+        if not any(not char.isspace() and char not in PUNC_LIST for char in text):
+            return ""
         offset_ms = _milliseconds(acc_ost)
         return "{} --> {}\n{}\n".format(
             time_convert(Decimal(str(self.start_sec)) + offset_ms),
             time_convert(Decimal(str(self.end_sec)) + offset_ms),
-            prefix + self.text())
+            prefix + text)
     def time(self, acc_ost=0.0):
         return (self.start_sec/1000+acc_ost, self.end_sec/1000+acc_ost)
 
@@ -76,15 +80,26 @@ def generate_srt(sentence_list):
         speaker = sent.get('spk')
         prefix = "spk{}: ".format(speaker) if speaker is not None else ""
         t2s = Text2SRT(sent['text'], sent['timestamp'])
-        cues.append("{}\n{}\n".format(len(cues) + 1, t2s.srt(prefix=prefix)))
+        cue = t2s.srt(prefix=prefix)
+        if cue:
+            cues.append("{}\n{}\n".format(len(cues) + 1, cue))
     return "".join(cues)
 
 
 def generate_srt_clip(sentence_list, start, end, begin_index=0, time_acc_ost=0.0):
     start, end = int(_milliseconds(start)), int(_milliseconds(end))
     cues = []
-    cc = 1 + begin_index
     subs = []
+
+    def add_cue(tokens, times):
+        if not times:
+            return
+        t2s = Text2SRT(tokens, times, offset=start)
+        cue = t2s.srt(time_acc_ost)
+        if cue:
+            cues.append("{}\n{}".format(begin_index + len(cues) + 1, cue))
+            subs.append((t2s.time(time_acc_ost), t2s.text()))
+
     for _, sent in enumerate(sentence_list):
         if not sent.get('timestamp'):
             continue
@@ -104,10 +119,7 @@ def generate_srt_clip(sentence_list, start, end, begin_index=0, time_acc_ost=0.0
         # parts in between
         if (sent['timestamp'][-1][1] <= end and sent['timestamp'][0][0] > start) or (sent['timestamp'][-1][1] == end and sent['timestamp'][0][0] == start):
             # print("CASE1"); import pdb; pdb.set_trace()
-            t2s = Text2SRT(sent['text'], sent['timestamp'], offset=start)
-            cues.append("{}\n{}".format(cc, t2s.srt(time_acc_ost)))
-            subs.append((t2s.time(time_acc_ost), t2s.text()))
-            cc += 1
+            add_cue(sent['text'], sent['timestamp'])
             continue
         if sent['timestamp'][0][0] <= start:
             # print("CASE2"); import pdb; pdb.set_trace()
@@ -129,11 +141,7 @@ def generate_srt_clip(sentence_list, start, end, begin_index=0, time_acc_ost=0.0
                 # _text = " ".join(sent['text'][_start:_end])
                 _text = sent['text'][_start:_end]
                 _ts = sent['timestamp'][_start:_end]
-            if len(_ts):
-                t2s = Text2SRT(_text, _ts, offset=start)
-                cues.append("{}\n{}".format(cc, t2s.srt(time_acc_ost)))
-                subs.append((t2s.time(time_acc_ost), t2s.text()))
-                cc += 1
+            add_cue(_text, _ts)
             continue
         if sent['timestamp'][-1][1] > end:
             # print("CASE3"); import pdb; pdb.set_trace()
@@ -142,12 +150,6 @@ def generate_srt_clip(sentence_list, start, end, begin_index=0, time_acc_ost=0.0
                     break
             _text = sent['text'][:j]
             _ts = sent['timestamp'][:j]
-            if len(_ts):
-                t2s = Text2SRT(_text, _ts, offset=start)
-                cues.append("{}\n{}".format(cc, t2s.srt(time_acc_ost)))
-                subs.append(
-                    (t2s.time(time_acc_ost), t2s.text())
-                    )
-                cc += 1
+            add_cue(_text, _ts)
             continue
-    return "\n".join(cues), subs, cc
+    return "\n".join(cues), subs, begin_index + len(cues) + 1
