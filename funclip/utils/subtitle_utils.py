@@ -86,6 +86,8 @@ def generate_srt_clip(sentence_list, start, end, begin_index=0, time_acc_ost=0.0
     cc = 1 + begin_index
     subs = []
     for _, sent in enumerate(sentence_list):
+        if not sent.get('timestamp'):
+            continue
         if isinstance(sent['text'], str):
             tokens = str2list(sent['text'])
             count = len(sent['timestamp'])

@@ -34,6 +34,19 @@ class TestAudioClipSubtitleTimeline(unittest.TestCase):
     def clip(self, *args, **kwargs):
         return VideoClipper(None).clip(*args, state=copy.deepcopy(self.state), **kwargs)
 
+    def test_untimed_sentences_do_not_break_clip_subtitles(self):
+        first, last = self.state["sentences"]
+        for sentence in ({"text": "skip"}, {"text": "skip", "timestamp": None},
+                         {"text": "skip", "timestamp": []}):
+            with self.subTest(sentence=sentence):
+                self.state["sentences"] = [first, sentence, last]
+                (rate, audio), _, subtitles = self.clip("hello#world", 0, 0)
+                self.assertEqual((rate, len(audio)), (16000, 32000))
+                self.assertEqual(subtitles.strip().splitlines(), [
+                    "1", "00:00:00,000 --> 00:00:01,000", "hello", "",
+                    "2", "00:00:01,000 --> 00:00:02,000", "world",
+                ])
+
     def test_second_region_subtitle_starts_after_the_first_region(self):
         (rate, audio), _, subtitles = self.clip("hello#world", 0, 0)
 
