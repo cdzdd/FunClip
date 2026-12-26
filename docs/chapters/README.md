@@ -12,6 +12,20 @@ Play the two MP4 files to compare the cuts. If your browser cannot play the vide
 | 02 | 这是一个篇章的结束 | 3.300–4.980 | Removed / 已剪掉 |
 | 03 | 也是新篇章的开始 | 6.280–8.285 | 1.260–3.265 |
 
+## Generate subtitles in your browser / 在浏览器中生成字幕
+
+Download the original `chapters.mp4` above and drop it into [SenseVoice Web](https://funaudiollm-sensevoice-web.static.hf.space/). Select **Transcribe** → **Save SRT**. Save in a separate folder to avoid replacing `chapters.srt`. The video stays on your device. First use downloads about 256 MB.
+
+下载上方的原片 `chapters.mp4`，拖入 [SenseVoice 网页版](https://funaudiollm-sensevoice-web.static.hf.space/?lang=zh)，转写后点击**下载 SRT**。请另存到其他文件夹，以免覆盖 `chapters.srt`。视频留在本机，首次使用需下载约 256 MB。
+
+If your browser cannot decode AAC, run this next to the MP4 and drag in the WAV instead. Subtitle timing may vary.
+
+若浏览器不支持 AAC，在原片目录运行下列命令，改用生成的 WAV。字幕时间可能与示例略有不同。
+
+```shell
+ffmpeg -n -i chapters.mp4 -vn -ac 1 -ar 16000 funclip-sample.wav
+```
+
 ## Try it locally / 本地试剪
 
 After [installation](../installation.md), run both commands from the repository root. The first command transcribes the supplied video with Paraformer and may download models. The second reuses that transcript. The `#` separates the two phrases to keep. No LLM key is needed.
